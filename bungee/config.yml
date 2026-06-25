@@ -32,7 +32,7 @@ connection_throttle_limit: 3
 server_connect_timeout: 5000
 timeout: 30000
 player_limit: -1
-prevent_proxy_connections: false
+prevent_proxy_connections: true
 ip_forward: true
 groups: {}
 remote_ping_timeout: 5000
