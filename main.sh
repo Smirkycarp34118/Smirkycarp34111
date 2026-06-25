@@ -3,6 +3,8 @@
 # ~~~ >> smashed together once again by ayunami2000
 # ~~~ >> modified by WinRAR
 
+source "$(dirname "$0")/lib/common.sh"
+
 unset DISPLAY
 
 echo "set -g mouse on" > ~/.tmux.conf
@@ -54,9 +56,7 @@ if grep -q "reset=true" "reset.txt"; then
   ./selsrv.sh
 fi
 
-rm -rf /tmp/##EAGLER.TEMP##
-rm -rf /tmp/teavm
-rm -rf /tmp/output
+cleanup_temp_files
 
 mkdir -p bungee/plugins
 mkdir eaglercraftx
@@ -79,15 +79,9 @@ if [ -f "client_version" ] && [ -f "gateway_version" ]; then
     cp client_version ../client_version
     rm ../buildconf.json
     sed "s#BASEDIR#$BASEDIR#" ../buildconf_template.json > ../buildconf.json
-    if [ ! -f /tmp/mcp918.zip ]; then
-      wget -O /tmp/mcp918.zip http://www.modcoderpack.com/files/mcp918.zip
-    fi
-    if [ ! -f /tmp/1.8.8.jar ]; then
-      wget -O /tmp/1.8.8.jar https://launcher.mojang.com/v1/objects/0983f08be6a4e624f5d85689d1aca869ed99c738/client.jar
-    fi
-    if [ ! -f /tmp/1.8.json ]; then
-      wget -O /tmp/1.8.json https://launchermeta.mojang.com/v1/packages/f6ad102bcaa53b1a58358f16e376d548d44933ec/1.8.json
-    fi
+    download_if_missing /tmp/mcp918.zip http://www.modcoderpack.com/files/mcp918.zip
+    download_if_missing /tmp/1.8.8.jar https://launcher.mojang.com/v1/objects/0983f08be6a4e624f5d85689d1aca869ed99c738/client.jar
+    download_if_missing /tmp/1.8.json https://launchermeta.mojang.com/v1/packages/f6ad102bcaa53b1a58358f16e376d548d44933ec/1.8.json
     cd ..
     tmux new -d -s placeholder "java -Xmx128M PlaceHTTPer 8080 Compiling the latest client.... Please wait!"
     cd eaglercraftx
@@ -100,6 +94,7 @@ if [ -f "client_version" ] && [ -f "gateway_version" ]; then
       cp -r /tmp/output/* ../web/
     fi
     rm -rf /tmp/output
+
   fi
   if ! cmp -s "../gateway_version" "gateway_version"; then
     rm ../gateway_version
