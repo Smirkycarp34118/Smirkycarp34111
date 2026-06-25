@@ -1,7 +1,13 @@
 #!/bin/bash
 # only for gitpod
-sudo apt install tmux
-sudo apt-get install dialog
-sudo apt-get update --fix-missing 
-sudo apt install tmux
-sudo apt-get install dialog
+set -euo pipefail
+
+if ! sudo apt-get update --fix-missing; then
+  echo "ERROR: apt-get update failed" >&2
+  exit 1
+fi
+
+if ! sudo apt-get install -y tmux dialog; then
+  echo "ERROR: Failed to install required packages (tmux, dialog)" >&2
+  exit 1
+fi
