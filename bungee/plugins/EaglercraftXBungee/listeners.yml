@@ -12,7 +12,7 @@ listener_01:
   server_motd:
   - '&6An EaglercraftX server'
   allow_motd: true
-  allow_query: true
+  allow_query: false
   request_motd_cache:
     cache_ttl: 7200
     online_server_list_animation: false
@@ -28,7 +28,7 @@ listener_01:
     - 'index.htm'
   ratelimit:
     ip:
-      enable: false
+      enable: true
       period: 90
       limit: 60
       limit_lockout: 80
@@ -37,7 +37,7 @@ listener_01:
       - '127.*'
       - '0:0:0:0:0:0:0:1'
     login:
-      enable: false
+      enable: true
       period: 50
       limit: 5
       limit_lockout: 10
@@ -46,7 +46,7 @@ listener_01:
       - '127.*'
       - '0:0:0:0:0:0:0:1'
     motd:
-      enable: false
+      enable: true
       period: 30
       limit: 5
       limit_lockout: 15
@@ -55,7 +55,7 @@ listener_01:
       - '127.*'
       - '0:0:0:0:0:0:0:1'
     query:
-      enable: false
+      enable: true
       period: 30
       limit: 15
       limit_lockout: 25

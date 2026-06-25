@@ -8,7 +8,7 @@ isolation: SERIALIZABLE
 mysql:
   enabled: false
   host: 'localhost:3306'
-  username: 'root'
-  password: ''
+  username: 'loginsecurity'
+  password: 'CHANGE_ME_BEFORE_PRODUCTION'
   # Table names are prefixed with ls_
   database: 'minecraft'
